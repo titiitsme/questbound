@@ -154,6 +154,7 @@ dialog .x button{width:48px;min-height:44px;padding:0;margin:0}
 .stat{display:flex;align-items:center;gap:8px;margin:6px 0;font:16px 'Pixelify Sans',monospace}
 .stat span{width:92px}.stat i{flex:1;height:14px;background:#0c0a0b;border:2px solid #5e0f1d}.stat u{display:block;height:100%;background:linear-gradient(#ff5263 0 35%,#b81d2f 35%)}.stat b{width:30px;text-align:right}
 .goal{background:#2c272a;border-left:5px solid #b81d2f;padding:8px;margin:8px 0;font-size:15px}
+@media (display-mode:standalone){html{height:100vh}body{height:100%}}
 </style></head><body><main>
 <header><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><h1>Questbound</h1><span style="width:48px"></span></header>
 <nav id="menu" hidden><button id="close" aria-label="Fermer le menu">✕</button><div class="ttl">Menu</div><button id="inv">Inventaire</button><button id="bes">Bestiaire</button><button id="tav">Auberge</button><button id="stat">Statistiques</button><button id="hero">Personnage</button><button id="set">Paramètres</button></nav>
@@ -163,11 +164,11 @@ dialog .x button{width:48px;min-height:44px;padding:0;margin:0}
 <button id="add">+ Nouvelle quête</button></section>
 <dialog id="perso" aria-label="Personnage"><h2 id="rank"></h2><canvas id="pc" width="640" height="360" style="width:100%;margin:0"></canvas><div id="pv"></div><p id="stats" hidden></p><form method="dialog"><button>Fermer</button></form></dialog>
 <dialog id="fight" aria-label="Combat"><h2 id="ft"></h2><p id="fp"></p><form method="dialog"><button>Continuer</button></form></dialog>
-<dialog id="bag" aria-label="Inventaire"><h2>Inventaire</h2><div class="tabs"><button type="button" id="b0">Skins</button><button type="button" id="b1">Compagnons</button></div><div id="skins"></div><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="bag" aria-label="Inventaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2>Inventaire</h2><div class="tabs"><button type="button" id="b0">Skins</button><button type="button" id="b1">Compagnons</button></div><div id="skins"></div></dialog>
 <dialog id="sta" aria-label="Statistiques"><h2>Statistiques</h2><div id="sbody"></div><form method="dialog"><button>Fermer</button></form></dialog>
 <dialog id="inn" aria-label="Auberge"><h2>L’auberge</h2><canvas id="ic" width="640" height="440" role="img" aria-label="Salle d’auberge de nuit avec un feu de cheminée"></canvas><p id="it"></p><button id="sleep"></button><form method="dialog"><button>Retour à l’aventure</button></form></dialog>
 <dialog id="save" aria-label="Paramètres"><h2 tabindex="-1" autofocus>Sauvegarde</h2><textarea id="code" aria-label="Code de sauvegarde" placeholder="Code de sauvegarde"></textarea><p id="info" role="status"></p><button type="button" id="prev">Aperçu des régions</button><button type="button" id="prevm">Aperçu du marchand</button><button id="exp">Copier ma sauvegarde</button><button id="imp">Restaurer ce code</button><form method="dialog"><button>Fermer</button></form></dialog>
-<dialog id="best" aria-label="Bestiaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2>Bestiaire</h2><div id="mobs"></div><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="best" aria-label="Bestiaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2>Bestiaire</h2><div id="mobs"></div></dialog>
 <dialog id="shop" aria-label="Marchand"><h2>Le marchand</h2><canvas id="sc" width="640" height="480" style="width:100%;margin:0 0 6px;aspect-ratio:auto"></canvas><p id="st" style="text-align:center"></p><button id="buy" style="width:100%"></button><form method="dialog"><button style="width:100%;margin-top:10px">Reprendre la route</button></form></dialog>
 <dialog id="news" aria-live="polite"><h2 id="nt"></h2><p id="nx" style="text-align:center"></p><form method="dialog"><button style="width:100%">Continuer</button></form></dialog>
 <dialog id="dlg" aria-label="Quête"><form id="f">
