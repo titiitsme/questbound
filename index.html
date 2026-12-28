@@ -180,6 +180,7 @@ header h1{margin-left:14px}
 #menu>button:not(#close){flex:1 1 42px;max-height:54px;min-height:38px}
 #menu>#duel{margin-top:auto}
 @media (display-mode:standalone){#menu{height:100vh;bottom:auto}}
+#menu>.ttl{padding-left:0;text-align:center}
 </style></head><body><main>
 <header><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><h1>Questbound</h1><time id="clock"></time></header>
 <nav id="menu" hidden><button id="close" aria-label="Fermer le menu">✕</button><div class="ttl">Menu</div><div class="orn"></div><button id="inv">Inventaire</button><button id="bes">Bestiaire</button><button id="tav">Auberge</button><button id="stat">Statistiques</button><button id="hero">Personnage</button><button id="set">Paramètres</button><div class="orn"></div><canvas id="duel" width="640" height="340" role="img" aria-label="Duel devant le château : touche pour gifler"></canvas></nav>
@@ -328,7 +329,7 @@ let slap=0,slapF=0,slapT=0;
 function duel(){
   const c=$('duel').getContext('2d'),p=(k,x,y,w,h)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};
   c.setTransform(4,0,0,4,0,0);p('#140a14',0,0,160,85);p('#2a0f1c',0,40,160,30);
-  p('#e8c9b8',132,8,12,12);p('#140a14',136,6,12,11);[[14,10],[40,18],[70,6],[108,22],[152,34]].forEach(([x,y])=>p('#cfc4d8',x,y,1,1));
+  c.fillStyle='#e8c9b8';c.beginPath();c.arc(138,14,7,0,7);c.fill();c.fillStyle='#140a14';c.beginPath();c.arc(142,11,6,0,7);c.fill();[[14,10],[40,18],[70,6],[108,22],[152,34]].forEach(([x,y])=>p('#cfc4d8',x,y,1,1));
   [[52,34,14],[94,34,14],[66,44,28]].forEach(([x,y,w])=>{p('#4a3f55',x,y,w,70-y);for(let i=0;i<w;i+=5)p('#4a3f55',x+i,y-4,3,4)});
   p('#140a14',74,56,12,14);p('#ffb347',57,42,3,5);p('#ffb347',99,42,3,5);p('#8a8894',59,20,1,10);p('#b81d2f',60,20,9,5);
   p('#3d4a34',0,70,160,2);p('#241318',0,72,160,13);
