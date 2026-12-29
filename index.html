@@ -206,6 +206,9 @@ header h1{margin-left:14px}
 #pe #wc{aspect-ratio:auto;margin:0;border:3px solid #5e0f1d}
 #pe .wood{grid-template-columns:1fr 1fr 1fr}#pe .wood canvas{aspect-ratio:5/3;width:60px}
 #wt[hidden]{display:none}#wt button{min-height:42px}#wt button[aria-pressed=false]{background:var(--stone)}
+#menu>.ttl{margin-top:auto}
+#menu>button:not(#close){flex:0 1 46px}
+#menu>#duel{margin-top:0}
 </style></head><body><main>
 <header><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><h1>Questbound</h1><time id="clock"></time></header>
 <nav id="menu" hidden><button id="close" aria-label="Fermer le menu">✕</button><div class="ttl">Menu</div><div class="orn"></div><button id="cmp">Camp</button><button id="tav">Auberge</button><button id="inv">Inventaire</button><button id="bes">Bestiaire</button><button id="hero">Personnage</button><button id="stat">Statistiques</button><button id="set">Paramètres</button><div class="orn"></div><canvas id="duel" width="640" height="340" role="img" aria-label="Duel devant le château : touche pour gifler"></canvas></nav>
@@ -218,7 +221,7 @@ header h1{margin-left:14px}
 <dialog id="bag" aria-label="Inventaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2>Inventaire</h2><div class="tabs"><button type="button" id="b0">Skins</button><button type="button" id="b1">Compagnons</button></div><div id="skins"></div></dialog>
 <dialog id="sta" aria-label="Statistiques"><h2>Statistiques</h2><div id="sbody"></div><form method="dialog"><button>Fermer</button></form></dialog>
 <dialog id="inn" aria-label="Auberge"><h2>L’auberge</h2><canvas id="ic" width="640" height="440" role="img" aria-label="Salle d’auberge de nuit avec un feu de cheminée"></canvas><p id="it"></p><button id="sleep"></button><form method="dialog"><button>Retour à l’aventure</button></form></dialog>
-<dialog id="save" aria-label="Paramètres"><h2 tabindex="-1" autofocus>Sauvegarde</h2><button id="exp">Copier ma sauvegarde</button><textarea id="code" aria-label="Code de sauvegarde" placeholder="Code de sauvegarde"></textarea><p id="info" role="status"></p><button id="imp">Restaurer ce code</button><button type="button" id="prev">Aperçu des régions</button><button type="button" id="prevm">Aperçu du marchand</button><button type="button" id="prevw">Aperçu de la météo</button><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="save" aria-label="Paramètres"><h2 tabindex="-1" autofocus>Sauvegarde</h2><button id="exp">Copier ma sauvegarde</button><textarea id="code" aria-label="Code de sauvegarde" placeholder="Code de sauvegarde"></textarea><p id="info" role="status"></p><button id="imp">Restaurer ce code</button><button type="button" id="prev">Aperçu des régions</button><button type="button" id="prevw">Aperçu de la météo</button><button type="button" id="prevm">Aperçu du marchand</button><form method="dialog"><button>Fermer</button></form></dialog>
 <dialog id="best" aria-label="Bestiaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 id="bt">Bestiaire</h2><div class="tabs" id="wt" hidden><button type="button" id="w0">Bâtiments</button><button type="button" id="w1">Décos</button></div><div id="mobs"></div></dialog>
 <dialog id="shop" aria-label="Marchand"><h2>Le marchand</h2><canvas id="sc" width="640" height="480" style="width:100%;margin:0 0 6px;aspect-ratio:auto"></canvas><p id="st" style="text-align:center"></p><button id="buy" style="width:100%"></button><form method="dialog"><button style="width:100%;margin-top:10px">Reprendre la route</button></form></dialog>
 <dialog id="news" aria-live="polite"><h2 id="nt"></h2><p id="nx" style="text-align:center"></p><form method="dialog"><button style="width:100%">Continuer</button></form></dialog>
@@ -890,7 +893,7 @@ $('cf').onclick=()=>{forgeInfo();forgeDraw();$('fg').showModal()};
 $('fg').addEventListener('close',()=>{clearInterval(forgeT);run=null;campInfo()});
 // décos à placer (achetées en matériaux) : nom, coût, départ
 const bl=()=>Object.keys(BD),count=n=>bl().filter(q=>lv(q)>=n).length;
-const DECO={flowers:['Parterre de fleurs','Réparer 1 construction',()=>count(1)>=1,[104,26]],banner:['Bannière','Reconstruire les 6 constructions',()=>count(1)>=6,[60,-28]],lamp:['Lanterne sur pied','3 constructions au niveau 3',()=>count(3)>=3,[58,30]],scare:['Épouvantail','Enclos au niveau 3',()=>lv('pen')>=3,[24,6]],well:['Puits','Forge au niveau 4',()=>lv('forge')>=4,[102,-22]],statue:['Statue du héros','Tout au niveau 5',()=>count(5)>=6,[78,-52]]};
+const DECO={flowers:['Parterre de fleurs','Réparer 1 construction',()=>count(1)>=1,[104,26]],banner:['Bannière','Reconstruire les 6 constructions',()=>count(1)>=6,[60,-28]],lamp:['Lanterne sur pied','3 constructions au niveau 3',()=>count(3)>=3,[58,30]],scare:['Épouvantail','Enclos au niveau 3',()=>lv('pen')>=3,[24,6]],well:['Puits','Forge au niveau 4',()=>lv('forge')>=4,[102,-22]],fountain:['Fontaine','Les 6 constructions au niveau 2',()=>count(2)>=6,[56,-30]],statue:['Statue du héros','Tout au niveau 5',()=>count(5)>=6,[78,-52]]};
 function deco(k,id,x,y,t){
   const {p,disc,poly}=k;disc('rgba(0,0,0,.35)',x,y+7,id=='flowers'?11:7,3);
   if(id=='banner'){p('#4a2a16',x-1,y-18,2,26);p('#e2b04a',x-2,y-20,4,3);const f=Math.sin(t/3+x)*2;poly('#b81d2f',x+1,y-17,x+13,y-15+f,x+10,y-10,x+13,y-5+f,x+1,y-6);p('#e2b04a',x+4,y-13,3,3)}
@@ -898,6 +901,7 @@ function deco(k,id,x,y,t){
   if(id=='lamp'){p('#2a2830',x-1,y-14,2,22);p('#2a2830',x-3,y+6,6,2);disc('rgba(255,190,80,.3)',x,y-16,11);p('#2a2830',x-3.5,y-21,7,9);p('#ffd27a',x-2,y-19,4,5+Math.sin(t)*.5);p('#2a2830',x-4.5,y-23,9,2)}
   if(id=='well'){disc('#57545f',x,y+2,10,6);p('#8d8a96',x-10,y-4,20,7);for(let i=0;i<4;i++)p('#5f5c69',x-9+i*5,y-1,3,.9);disc('#a9a6b0',x,y-4,10,4);disc('#1d4a6e',x,y-4,7,2.6);[-9,7].forEach(a=>p('#6b4128',x+a,y-20,2,16));poly('#8a1c2c',x-13,y-18,x,y-28,x+13,y-18);p('#6b4128',x-1,y-18,2,8);p('#8a5a34',x-3,y-11,6,5)}
   if(id=='scare'){p('#6b4128',x-1,y-8,2,16);p('#6b4128',x-10,y-9,20,2);p('#8a4a28',x-5,y-10,10,11);p('#e2b04a',x-11,y-9,3,3);p('#e2b04a',x+8,y-9,3,3);disc('#d8b878',x,y-15,4.5);p('#140a0c',x-2,y-16,1.2,1.2);p('#140a0c',x+1,y-16,1.2,1.2);p('#4a2a16',x-7,y-19,14,2);p('#4a2a16',x-4,y-24,8,5)}
+  if(id=='fountain'){disc('#57545f',x,y+3,13,7);disc('#a9a6b0',x,y+1,13,6);disc('#2a6a92',x,y+1,10.5,4.5);p('#8d8a96',x-1.5,y-12,3,13);disc('#a9a6b0',x,y-11,6,2.5);disc('#4ab8ff',x,y-11.5,4.5,1.6);for(let i=0;i<10;i++){const u=((t*.6+i*1.7)%10)/10,d=i%2?1:-1;p('#cdeeff',x+d*u*8,y-14-Math.sin(u*3.14)*5+u*13,1.1,1.6)}p('#e6f8ff',x-.6,y-18-Math.sin(t)*1,1.2,6);p('#e6f8ff',x-6+(t*2%12),y+1,2,.7)}
   if(id=='statue'){p('#57545f',x-9,y+1,18,7);p('#8d8a96',x-7,y-4,14,6);k.c.save();k.c.translate(x-9.5,y-24);hero(k.c,0,0,Object.assign(['#a9a6b0','#77737f','#c4c2cc','#57545f','#c4c2cc','#d8d6e0'],{look:LOOK[SK[S.skin][0]]||[]}));k.c.restore()}
 }
 // trophées vivants : un par boss vaincu
@@ -946,12 +950,15 @@ $('cq').onclick=()=>{
   if(S.pet>=0&&trips()){S.tc.n++;S.trip={pet:S.pet,end:Date.now()+3*36e5};save();campInfo()}
 };
 function trade(){
-  const o=offer(),done=S.traded===today();$('vt').textContent=done?'« Marché conclu. À un autre jour. »':'« '+o.a+' '+MN[o.give]+' contre '+o.b+' '+MN[o.get]+'. Marché ? »';
-  $('vy').disabled=done||S.mat[o.give]<o.a;$('vy').textContent=done?'Échange fait':S.mat[o.give]<o.a?'Pas assez de '+MN[o.give]:'Échanger';
-  $('vy').onclick=()=>{S.mat[o.give]-=o.a;S.mat[o.get]+=o.b;S.traded=today();save();trade();campInfo()};$('vis').showModal();
+  const d=dayN(),o=offer(),fishy=(d/2)%2==1,f=[0,1,6][(d/4|0)%3],a=fishy?2:o.a,b=fishy?4:o.b,done=S.traded===today();
+  const want=fishy?FISH[f][0]:MN[o.give],have=fishy?(S.fish||{})[f]||0:S.mat[o.give];
+  $('vt').textContent=done?'« Marché conclu. À un autre jour. »':'« '+a+' '+want+' contre '+b+' '+MN[o.get]+'. Marché ? »';
+  $('vy').disabled=done||have<a;$('vy').textContent=done?'Échange fait':have<a?'Pas assez : '+have+' / '+a+' '+want:'Échanger';
+  $('vy').onclick=()=>{if(fishy){(S.seenF=S.seenF||{})[f]=1;S.fish[f]-=a}else S.mat[o.give]-=a;S.mat[o.get]+=b;S.traded=today();save();trade();campInfo()};
+  if(!$('vis').open)$('vis').showModal();
 }
 // pêche : attendre la touche puis ferrer vite
-const FISH=[['Goujon',40,'#8d9aa8'],['Truite',26,'#c98a6a'],['Carpe dorée',14,'#ffd23a'],['Anguille',11,'#4a7a4a'],['Poisson-lune',7,'#b8a8ff'],['Poisson-dragon',2,'#e0374a']];
+const FISH=[['Goujon',40,'#8d9aa8'],['Truite',26,'#c98a6a'],['Carpe dorée',14,'#ffd23a'],['Anguille',11,'#4a7a4a'],['Poisson-lune',7,'#b8a8ff'],['Poisson-dragon',2,'#e0374a'],['Perche',22,'#9ab84a'],['Brochet',9,'#5a8a6a'],['Esturgeon royal',3,'#4ab8ff']];
 let cast=null,fishT=0,last3='';
 const casts=()=>{if(!S.fc||S.fc.d!==today())S.fc={d:today(),n:0};return 5-S.fc.n};
 function fishIcon(c,x,y,col,s=1){const p=(f,a,b,w,h)=>{c.fillStyle=f;c.fillRect(x+a*s,y+b*s,w*s,h*s)};p('#140a0c',-1,-1,14,8);p(col,0,1,9,4);p(col,2,0,5,6);p(col,9,0,3,2);p(col,9,4,3,2);p(col,8,2,2,2);p('#fff',2,2,1.5,1.5);p('#140a0c',2.5,2.5,1,1)}
@@ -965,14 +972,14 @@ function fishDraw(){
 function fishInfo(msg){
   const n=casts();$('wm').textContent=msg||(n?'Lance ta ligne, puis ferre quand le ! apparaît.':'Les poissons dorment. Reviens demain.');
   $('wb').textContent=cast?'FERRER':'Lancer ('+n+')';$('wb').disabled=!cast&&!n;
-  $('wl').replaceChildren(...FISH.map(([name,,col],i)=>{const d=document.createElement('div'),cv=document.createElement('canvas'),m=document.createElement('small'),got=(S.fish||{})[i]||0;cv.width=60;cv.height=36;const c=cv.getContext('2d');c.scale(4,4);fishIcon(c,1.5,1.5,got?col:'#2c272a');m.textContent=got?name+' ×'+got:'???';d.append(cv,m);return d}));
+  $('wl').replaceChildren(...FISH.map(([name,,col],i)=>{const d=document.createElement('div'),cv=document.createElement('canvas'),m=document.createElement('small'),got=(S.fish||{})[i]||0,known=got||(S.seenF||{})[i];cv.width=60;cv.height=36;const c=cv.getContext('2d');c.scale(4,4);fishIcon(c,1.5,1.5,known?col:'#2c272a');m.textContent=known?name+' ×'+got:'???';d.append(cv,m);return d}));
 }
 $('wb').onclick=()=>{
   if(!cast){if(!casts())return;S.fc.n++;save();cast={at:Date.now()+1500+Math.random()*3500,bite:false};fishInfo('Chut… attends la touche.');return}
   if(!cast.bite){cast=null;fishInfo('Trop tôt, le poisson a fui.');fishDraw();return}
   cast=null;
   if(Math.random()<.15){const q=MK[Math.random()*4|0];S.mat[q]+=3;save();campInfo();fishInfo('Une caisse flottante : +3 '+MN[q]+' !')}
-  else{let r=Math.random()*100,i=0;while((r-=FISH[i][1])>0&&i<5)i++;S.fish=S.fish||{};S.fish[i]=(S.fish[i]||0)+1;save();fishInfo('Pris : '+FISH[i][0]+' !')}
+  else{let r=Math.random()*FISH.reduce((a,f)=>a+f[1],0),i=0;while((r-=FISH[i][1])>0&&i<FISH.length-1)i++;(S.seenF=S.seenF||{})[i]=1;S.fish=S.fish||{};S.fish[i]=(S.fish[i]||0)+1;save();fishInfo('Pris : '+FISH[i][0]+' !')}
   fishDraw();
 };
 function fishing(){
