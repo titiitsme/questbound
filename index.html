@@ -218,6 +218,8 @@ header h1{margin-left:14px}
 #ck .skin canvas{width:48px;height:48px;aspect-ratio:1}
 #ck .col{display:flex;flex-direction:column;gap:6px}
 #ck .col button{min-height:38px;font-size:14px;padding:4px 8px}
+#res{position:absolute;right:8px;left:8px;top:calc(env(safe-area-inset-top,0px) + 60px);background:rgba(8,6,7,.94);color:#fff;font:600 15px system-ui,sans-serif;text-align:center;padding:10px 8px}
+#res[hidden]{display:none}
 </style></head><body><main>
 <header><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><h1>Questbound</h1><time id="clock"></time></header>
 <nav id="menu" hidden><button id="close" aria-label="Fermer le menu">✕</button><div class="ttl">Menu</div><div class="orn"></div><button id="cmp">Camp</button><button id="tav">Auberge</button><button id="inv">Inventaire</button><button id="bes">Bestiaire</button><button id="hero">Personnage</button><button id="stat">Statistiques</button><button id="set">Paramètres</button><div class="orn"></div><canvas id="duel" width="640" height="340" role="img" aria-label="Duel devant le château : touche pour gifler"></canvas></nav>
@@ -234,13 +236,13 @@ header h1{margin-left:14px}
 <dialog id="best" aria-label="Bestiaire"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 id="bt">Bestiaire</h2><div class="tabs" id="wt" hidden><button type="button" id="w0">Bâtiments</button><button type="button" id="w1">Décos</button></div><div id="mobs"></div></dialog>
 <dialog id="shop" aria-label="Marchand"><h2>Le marchand</h2><canvas id="sc" width="640" height="480" style="width:100%;margin:0 0 6px;aspect-ratio:auto"></canvas><p id="st" style="text-align:center"></p><button id="buy" style="width:100%"></button><form method="dialog"><button style="width:100%;margin-top:10px">Reprendre la route</button></form></dialog>
 <dialog id="news" aria-live="polite"><h2 id="nt"></h2><p id="nx" style="text-align:center"></p><form method="dialog"><button style="width:100%">Continuer</button></form></dialog>
-<div id="cv" hidden><canvas id="cc" role="img" aria-label="Le camp vu de haut"></canvas><button id="cb" aria-label="Menu">☰</button><div id="cm"></div><div id="sheet" hidden><button id="cx" aria-label="Fermer">✕</button><p id="cn"></p><p id="cp"></p><button id="cu"></button><button id="cf">Aller à la forge</button><button id="cq"></button></div></div>
+<div id="cv" hidden><canvas id="cc" role="img" aria-label="Le camp vu de haut"></canvas><button id="cb" aria-label="Menu">☰</button><div id="cm" role="button" aria-label="Détail des ressources"></div><div id="res" hidden></div><div id="sheet" hidden><button id="cx" aria-label="Fermer">✕</button><p id="cn"></p><p id="cp"></p><button id="cu"></button><button id="cf">Aller à la forge</button><button id="cq"></button></div></div>
 <canvas id="nuage" popover="manual" hidden aria-hidden="true"></canvas>
 <dialog id="fg" aria-label="Forge"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 tabindex="-1" autofocus>La forge</h2><canvas id="fc" width="640" height="400"></canvas><p id="fm"></p><button id="fs"></button></dialog>
 <dialog id="vis" aria-label="Visiteur"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 tabindex="-1" autofocus>Le chevalier noir</h2><p id="vt" style="text-align:center"></p><button id="vy" style="width:100%"></button></dialog>
 <dialog id="pe" aria-label="Pêche"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 tabindex="-1" autofocus>Pêche</h2><canvas id="wc" width="640" height="400"></canvas><p id="wm"></p><button id="wb" style="width:100%"></button><div id="wl" class="wood"></div></dialog>
 <dialog id="mgd" aria-label="Mini-jeu"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 id="gh" tabindex="-1" autofocus></h2><canvas id="gc" width="640" height="440"></canvas><p id="gm"></p><button id="gb" style="width:100%"></button></dialog>
-<dialog id="ck" aria-label="Cuisine"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 tabindex="-1" autofocus>La marmite</h2><p id="kp" style="text-align:center"></p><div id="kl"></div></dialog>
+<dialog id="ck" aria-label="Cuisine"><form method="dialog" class="x"><button aria-label="Fermer">✕</button></form><h2 id="kt" tabindex="-1" autofocus>La marmite</h2><p id="kp" style="text-align:center"></p><div id="kl"></div></dialog>
 <dialog id="dlg" aria-label="Quête"><form id="f">
 <h2 id="dt" tabindex="-1" autofocus></h2>
 <input id="qt" name="qt" autocomplete="off" placeholder="Intitulé de la quête" aria-label="Intitulé" maxlength="80" required>
@@ -766,18 +768,21 @@ function buildings(c,t){
 function critters(k,c){
   const {p,disc}=k,now=Date.now()/1000,m=CH/2,bx=80+Math.sin((CH-20)/17)*5;
   // 3 animaux terrestres + 1 canard + 1 papillon : [animal, lisière x, y, trajet]
-  [['cerf',1,m-18,44],((now/48|0)%2?['lapin',159,m+10,-36]:['renard',159,Math.min(m+68,CH-86),-50])].forEach(([kind,x0,y0,way],i)=>{
-    const T=19+i*5,u=(now+i*9)/T%1,n=(now+i*9)/T|0;if(u>.82)return;
+  [[['cerf',1,m-18,44],['herisson',1,m+30,34]],[['lapin',159,m+10,-36],['renard',159,Math.min(m+68,CH-86),-50],['ecureuil',159,m-26,-34]]].forEach((list,i)=>{
+    const T=19+i*5,u=(now+i*9)/T%1,n=(now+i*9)/T|0,[kind,x0,y0,way]=list[n%list.length];if(u>.82)return;
     const out=Math.min(1,u/.3),back=Math.max(0,(u-.52)/.3),walk=out-back,going=u>.52,moving=u<.3||going,dir=(way>0?1:-1)*(going?-1:1),x=x0+way*walk,hop=moving?Math.abs(Math.sin(now*9))*(kind=='lapin'?5:1.2):0,y=y0+(n*7%11)-5-hop;
     c.save();c.globalAlpha=Math.max(0,Math.min(1,(Math.min(x,160-x)-3)/12));c.translate(x,y);c.scale(dir,1);
     disc('rgba(0,0,0,.35)',0,7+hop,7,2);const leg=moving&&(now*8|0)%2?1:0;
-    const col={cerf:['#a8703c','#e8d0a8'],lapin:['#e8e0d8','#fff'],renard:['#e0661f','#fff0d8']}[kind],z=kind=='cerf'?1.3:kind=='renard'?1:.75;
+    const col={cerf:['#a8703c','#e8d0a8'],lapin:['#e8e0d8','#fff'],renard:['#e0661f','#fff0d8'],herisson:['#a07a52','#e8d0a8'],ecureuil:['#b5521c','#f0c890']}[kind],z=kind=='cerf'?1.3:kind=='renard'?1:.75;
     c.scale(z,z);[-5,-2,2,4].forEach((a,j)=>p('#2a1408',a,3,1.4,4-(j%2?leg:1-leg)*1.5));
     disc(col[0],0,1,6.5,3.6);disc(col[0],6,-2-(kind=='cerf'?3:0),3.2,2.8);
     if(kind=='cerf'){p(col[0],4,-5,3,6);[5,8].forEach(a=>{p('#e8d8b0',a,-12,1,5);p('#e8d8b0',a-1.5,-11,4,1)})}
     if(kind=='lapin'){p(col[0],4.5,-9,1.4,6);p(col[0],7,-9,1.4,6);disc(col[1],-6.5,0,2)}else p(col[0],5,-7-(kind=='cerf'?2:0),1.6,3);
     if(kind=='renard'){disc(col[0],-8,0,4.5,2.4);disc(col[1],-11,0,2,1.6)}
+    if(kind=='herisson'){disc('#4a3020',-1,-1,6.5,4);for(let q=0;q<7;q++)p('#2a1a10',-7+q*1.8,-6+(q%2),1,3)}if(kind=='ecureuil'){disc(col[0],-7,-4,3,5.5);disc(col[1],-7,-6,1.5,2.5)}
     disc(col[1],1,3,3.5,1.4);p('#140a0c',7,-3-(kind=='cerf'?3:0),1.2,1.2);c.restore()});
+  {const T=17,u=(now%T)/T,n=now/T|0;if(u<.6){const d=n%2?1:-1,x=d>0?-8+u*295:168-u*295,y=46+(n*29)%(m-40)+Math.sin(now*3)*4,w=(now*10|0)%2?-3:2,col=['#3f7ad0','#d8483a','#e8c040'][n%3];
+    disc(col,x,y,3.5,2.2);disc(col,x+d*3,y-1.4,2);p('#ffb02a',x+d*4.6-(d<0?1.4:0),y-1.6,1.6,1);p('#140a0c',x+d*3.4,y-2.2,.8,.8);p('#140a0c',x-1.5,y+w,3.5,1.4);p(col,x-d*5,y,2.5,1)}}
   for(let i=0;i<1;i++){const u=(now/26)%1,x=-12+u*184,y=CH-42+Math.sin(x/15)*4+i*3;if(Math.abs(x-bx)<20)continue;
     p('rgba(200,235,255,.5)',x-9,y+3,5,.8);disc('#f4f1e6',x,y,4.5,2.8);disc('#2f6a40',x+4,y-3,2.2);p('#ffb02a',x+5.5,y-3,2.5,1.2);p('#140a0c',x+4,y-3.8,.8,.8)}
 }
@@ -815,13 +820,14 @@ function campDraw(){
 }
 function campInfo(){
   $('cm').replaceChildren(...MK.map(q=>{const d=document.createElement('span'),cv=document.createElement('canvas'),n=document.createElement('b');cv.width=cv.height=48;const c=cv.getContext('2d');c.scale(4,4);mat(c,q,.5,1);n.textContent=S.mat[q];cv.title=MN[q];d.append(cv,n);return d}));
-  $('sheet').hidden=!panel;const L=lv(sel),need=L<6?cost(sel):[];
+  $('res').textContent=MK.map(q=>S.mat[q]+' '+MN[q]).join('  ·  ');$('sheet').hidden=!panel;const L=lv(sel),need=L<6?cost(sel):[];
   $('cn').textContent=BD[sel][0]+' · '+(L==0?'en ruine':L==6?'niveau bonus ★':'niveau '+L+'/5');
   $('cp').textContent=L<6?need.map(([q,n])=>n+' '+MN[q]).join(' + '):'Au sommet de sa gloire.';
   $('cu').textContent=L==0?'Réparer':L==5?'Niveau bonus':L==6?'Terminé':'Améliorer';
   $('cu').disabled=L>=6||need.some(([q,n])=>S.mat[q]<n);$('cf').hidden=!['forge','tower','pen'].includes(sel)||!L;$('cf').textContent=sel=='forge'?'Aller à la forge':sel=='tower'?'Monter au guet':'Jouer avec le compagnon';tripBtn();
 }
 $('cu').onclick=()=>{cost(sel).forEach(([q,n])=>S.mat[q]-=n);S.camp[sel]=lv(sel)+1;fx={k:sel,t:0};save();campInfo()};
+$('cm').onclick=()=>{$('res').hidden=!$('res').hidden};
 $('cx').onclick=()=>{panel=false;campInfo()};
 $('cb').onclick=e=>{e.stopPropagation();menu(true)};
 // gestes : un doigt déplace le guerrier ou la vue, deux doigts zooment
@@ -877,7 +883,7 @@ function setCamp(on){
   if(!on){scene(S.w,0);return}
   const h=navigator.standalone?screen.height:innerHeight,w=Math.min(innerWidth,430);
   CH=Math.max(270,Math.min(360,Math.round(160*h/w)));$('cv').style.height=h+'px';$('cc').width=640;$('cc').height=CH*4;
-  view={z:1,x:0,y:0};panel=false;if(S.hp)S.hp[1]=Math.min(S.hp[1],CH-55);S.hp=S.hp||[86,CH/2+14];ground();campInfo();campDraw();
+  view={z:1,x:0,y:0};panel=false;$('res').hidden=true;if(S.hp)S.hp[1]=Math.min(S.hp[1],CH-55);S.hp=S.hp||[86,CH/2+14];ground();campInfo();campDraw();
   campT=setInterval(()=>{if(fx&&++fx.t>16)fx=null;campDraw()},110);
 }
 $('cmp').onclick=()=>{menu(false);if(!moving)clouds(()=>setCamp(!inCamp))};
@@ -966,7 +972,7 @@ function extras(k,c,t){
   Object.entries(S.deco).forEach(([id,q])=>{if(q&&DECO[id])deco(k,id,q[0],q[1],t)});
   if(visiting()){const [x,y]=vpos(),dark=Object.assign(['#2a2630','#121016','#57525f','#16131a','#3a3644','#8a8494'],{look:LOOK[SK[S.skin][0]]||[]});k.disc('rgba(0,0,0,.35)',x+9,y+21,9,3);const w=vwalk(),hopv=w.moving?Math.abs(Math.sin(t*1.6))*1.2:0;c.save();c.translate(w.dir>0?x:x+19,y-hopv);c.scale(w.dir,1);hero(c,0,0,dark,w.moving&&(t*1.6|0)%2);c.restore();
     if(S.traded!==today()){const b=Math.sin(t/2);k.disc('#f4f1e6',x+9,y-9+b,6);k.p('#140d10',x+8,y-12+b,2,4);k.p('#140d10',x+8,y-7+b,2,1.6)}}
-  if(S.trip&&Date.now()>=S.trip.end){const [x,y]=at('fire'),b=Math.sin(t/2);drawPet(c,S.trip.pet,x+14,y+20,1.1);k.disc('#ffd761',x+21,y+2+b,5);k.p('#140d10',x+20,y-1+b,2,4);k.p('#140d10',x+20,y+4+b,2,1.5)}
+  if(S.trip&&Date.now()>=S.trip.end){const [x,y]=at('tent'),b=Math.sin(t/2);drawPet(c,S.trip.pet,x+14,y+28,1.1);k.disc('#ffd761',x+21,y+10+b,5);k.p('#140d10',x+20,y+7+b,2,4);k.p('#140d10',x+20,y+12+b,2,1.5)}
 }
 // ciel et météo selon l'heure
 function sky(k,c,t,per){
@@ -981,13 +987,13 @@ function sky(k,c,t,per){
 const DISH=[['Brochette de goujon',{0:2},1,5,2,'#c98a4a'],['Soupe du pêcheur',{1:1,6:1},2,8,3,'#e0a030'],['Tourte de rivière',{2:1,3:1,7:1},3,13,3,'#d8a860'],['Festin royal',{4:1,8:1},4,20,4,'#b81d2f']];
 const trips=()=>{if(!S.tc||S.tc.d!==today())S.tc={d:today(),n:0};return 2-S.tc.n};
 function tripBtn(){
-  const b=$('cq');b.hidden=sel!='fire'||!lv('fire');if(b.hidden)return;const tr=S.trip,left=tr?tr.end-Date.now():0;
-  b.textContent=!tr?'Cuisiner':left>0?PETS[tr.pet][0]+' revient dans '+(left>36e5?Math.floor(left/36e5)+' h ':'')+Math.ceil(left%36e5/6e4)+' min':'Récupérer la trouvaille';
-  b.disabled=false;
+  const b=$('cq'),tent=sel=='tent';b.hidden=!(sel=='fire'||tent)||!lv(sel);if(b.hidden)return;const tr=S.trip,left=tr?tr.end-Date.now():0;
+  b.textContent=!tent?'Cuisiner':!tr?'Envoyer le compagnon':left>0?PETS[tr.pet][0]+' revient dans '+(left>36e5?Math.floor(left/36e5)+' h ':'')+Math.ceil(left%36e5/6e4)+' min':'Récupérer la trouvaille';
 }
+let kmode='fire';
 $('cq').onclick=()=>{
-  if(S.trip&&Date.now()>=S.trip.end){const got={};for(let i=0,n=S.trip.n||5;i<n;i++){const q=MK[Math.random()*4|0];got[q]=(got[q]||0)+1;S.mat[q]++}S.trip=null;save();campInfo();return notice('De retour !','Ton compagnon rapporte : '+Object.entries(got).map(([q,n])=>n+' '+MN[q]).join(', ')+'.')}
-  kitchen();$('ck').showModal();
+  if(sel=='tent'&&S.trip&&Date.now()>=S.trip.end){const got={};for(let i=0,n=S.trip.n||5;i<n;i++){const q=MK[Math.random()*4|0];got[q]=(got[q]||0)+1;S.mat[q]++}S.trip=null;save();campInfo();return notice('De retour !','Ton compagnon rapporte : '+Object.entries(got).map(([q,n])=>n+' '+MN[q]).join(', ')+'.')}
+  kmode=sel;kitchen();$('ck').showModal();
 };
 function dishIcon(c,i){
   const p=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},d=(f,x,y,a,b)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()},col=DISH[i][5];
@@ -997,16 +1003,19 @@ function dishIcon(c,i){
     p('rgba(255,255,255,.6)',7,4,1,3);p('rgba(255,255,255,.6)',12,3,1,3)}
 }
 function kitchen(){
-  S.dish=S.dish||{};S.fish=S.fish||{};const pet=S.pet>=0&&PETS[S.pet];
-  $('kp').textContent=S.trip?'Ton compagnon est déjà en route.':!pet?'Équipe un compagnon pour l’envoyer en expédition.':trips()?pet[0]+' attend son repas ('+trips()+' sortie'+(trips()>1?'s':'')+' aujourd’hui).':pet[0]+' est fatigué : reviens demain.';
+  S.dish=S.dish||{};S.fish=S.fish||{};const cookMode=kmode=='fire',pet=S.pet>=0&&PETS[S.pet];
+  $('kt').textContent=cookMode?'La marmite':'Expédition';
+  $('kp').textContent=cookMode?'Les plats cuisinés sont gardés pour les expéditions, depuis la tente.':S.trip?'Ton compagnon est déjà en route.':!pet?'Équipe d’abord un compagnon dans l’inventaire.':!trips()?pet[0]+' est fatigué : reviens demain.':Object.values(S.dish).some(v=>v>0)?'Quel repas pour '+pet[0]+' ?':'Aucun repas prêt : cuisine au feu de camp.';
   $('kl').replaceChildren(...DISH.map(([name,need,min,n,h],i)=>{
-    const row=document.createElement('div'),cv=document.createElement('canvas'),d=document.createElement('div'),m=document.createElement('small'),m2=document.createElement('small'),col=document.createElement('span'),cook=document.createElement('button'),send=document.createElement('button');
-    row.className='skin';col.className='col';cv.width=cv.height=80;const c=cv.getContext('2d');c.scale(4,4);dishIcon(c,i);
-    const open=lv('fire')>=min,ok=open&&Object.entries(need).every(([f,q])=>(S.fish[f]||0)>=q),have=S.dish[i]||0;
-    d.textContent=name+(have?' ×'+have:'');m.textContent=open?Object.entries(need).map(([f,q])=>FISH[f][0]+' '+(S.fish[f]||0)+'/'+q).join(' · '):'Feu de camp niveau '+min;m2.textContent=n+' matériaux en '+h+' h';d.append(m,m2);
-    cook.textContent='Cuisiner';cook.disabled=!ok;cook.onclick=()=>{S.seenF=S.seenF||{};Object.entries(need).forEach(([f,q])=>{S.seenF[f]=1;S.fish[f]-=q});S.dish[i]=have+1;save();kitchen()};
-    send.textContent='Envoyer';send.disabled=!have||!pet||!!S.trip||!trips();send.onclick=()=>{S.dish[i]--;S.tc.n++;S.trip={pet:S.pet,end:Date.now()+h*36e5,n};save();campInfo();kitchen()};
-    col.append(cook,send);row.append(cv,d,col);return row}));
+    const row=document.createElement('div'),cv=document.createElement('canvas'),d=document.createElement('div'),m=document.createElement('small'),m2=document.createElement('small'),b=document.createElement('button');
+    row.className='skin';cv.width=cv.height=80;const c=cv.getContext('2d');c.scale(4,4);dishIcon(c,i);
+    const have=S.dish[i]||0,open=lv('fire')>=min;d.textContent=name+' ×'+have;
+    m.textContent=!cookMode?'Dure '+h+' h':open?Object.entries(need).map(([f,q])=>FISH[f][0]+' '+(S.fish[f]||0)+'/'+q).join(' · '):'Feu de camp niveau '+min;m2.textContent='Rapporte '+n+' matériaux';d.append(m,m2);
+    b.textContent=cookMode?'Cuisiner':'Envoyer';
+    b.disabled=cookMode?!open||!Object.entries(need).every(([f,q])=>(S.fish[f]||0)>=q):!have||!pet||!!S.trip||!trips();
+    b.onclick=()=>{if(cookMode){S.seenF=S.seenF||{};Object.entries(need).forEach(([f,q])=>{S.seenF[f]=1;S.fish[f]-=q});S.dish[i]=have+1;save();kitchen()}
+      else{S.dish[i]--;S.tc.n++;S.trip={pet:S.pet,end:Date.now()+h*36e5,n};save();campInfo();$('ck').close()}};
+    row.append(cv,d,b);return row}));
 }
 function trade(){
   const d=dayN(),o=offer(),fishy=(d/2)%2==1,f=[0,1,6][(d/4|0)%3],a=fishy?2:o.a,b=fishy?4:o.b,done=S.traded===today();
