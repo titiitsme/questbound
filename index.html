@@ -751,7 +751,8 @@ function buildings(c,t){
     if(L>=5){p('#75492a',x-27,y-22,42,21);for(let i=0;i<9;i++)p('#5a3418',x-26+i*5,y-22,.8,21);poly('#6a1220',x-31,y-20,x-22,y-37,x+10,y-37,x+19,y-20);poly('#b81d2f',x-31,y-20,x-22,y-37,x-6,y-37,x-10,y-20);[-20,-2].forEach(a=>{p('#140a0c',x+a,y-13,10,12);disc('#140a0c',x+a+5,y-13,5);disc('#c4283a',x+a+5,y-1,5,1.6)});p('#e2b04a',x-9,y-31,6,5)}
     if(L>=4){disc('#77737f',x+14,y+7,9,5.5);disc('#4ab8ff',x+14,y+7,7,4);p('#e6f8ff',x+11+Math.sin(t/4)*2,y+6,4,.8);[[17,-8],[21,-4]].forEach(([a,b])=>{p('#d8a840',x+a,y+b,9,7);p('#f0cc6a',x+a,y+b,9,2);p('#8a1c2c',x+a+4,y+b,1,7)})}
     else if(L>=2){p('#4a3a2a',x+9,y+8,12,6);p('#7fd4ff',x+10,y+9,10,3)}
-    PETS.map((q,i)=>i).filter(i=>PETS[i][2]()).slice(0,Math.min(4,L)).forEach((i,n)=>drawPet(c,i,x-19+n*11,y+(n%2?14:6)-(fx&&fx.k=='pen'?Math.abs(Math.sin((fx.t+n*2)/2))*7:Math.abs(Math.sin(t/6+n))),.95));
+    PETS.map((q,i)=>i).filter(i=>PETS[i][2]()).slice(0,3).forEach((i,n)=>{const v=t/(16+n*6)+n*2.1,px=x-8+Math.sin(v)*(13+n*2),py=y+3+n*6+Math.sin(v*1.7)*2,hopq=fx&&fx.k=='pen'?Math.abs(Math.sin((fx.t+n*2)/2))*7:Math.abs(Math.sin(t/2+n))*1.2;
+      c.save();c.translate(px+6,py-hopq);if(Math.cos(v)<0)c.scale(-1,1);drawPet(c,i,-6,0,.95);c.restore()});
     posts(true);
     if(L>=5){const g6=gold('pen'),col=g6?'#ffd761':'#8a5a34';[13,29].forEach((a,i)=>{const gy=y-(i?4:12);p(col,x+a,gy-14,2.6,18);disc('rgba(255,180,70,.35)',x+a+1,gy-15,6);p('#ffd27a',x+a-.4,gy-18,3.4,4.5)});
       c.strokeStyle='#3f7a3a';c.lineWidth=1.4;c.beginPath();c.moveTo(x+14,y-24);c.quadraticCurveTo(x+22,y-11,x+30,y-16);c.stroke();for(let i=0;i<5;i++)disc(['#ff8ab0','#ffd761','#fff'][i%3],x+16+i*3,y-20+Math.sin(i*.8)*4,1.5)}
@@ -984,7 +985,7 @@ function sky(k,c,t,per){
 }
 // cuisine au feu de camp : les plats nourrissent le compagnon avant son expédition
 // [nom, poissons, niveau du feu, matériaux rapportés, heures, couleur]
-const DISH=[['Brochette de goujon',{0:2},1,5,2,'#c98a4a'],['Soupe du pêcheur',{1:1,6:1},2,8,3,'#e0a030'],['Tourte de rivière',{2:1,3:1,7:1},3,13,3,'#d8a860'],['Festin royal',{4:1,8:1},4,20,4,'#b81d2f']];
+const DISH=[['Brochette de goujon',{0:2},1,5,2,'#c98a4a'],['Soupe du pêcheur',{1:1,6:1},2,8,3,'#e0a030'],['Tourte de rivière',{2:1,3:1,7:1},3,13,3,'#d8a860'],['Festin royal',{4:1,8:1},4,20,4,'#b81d2f'],['Friture de perche',{6:2},1,6,2,'#e8c050'],['Truite grillée',{1:2},2,10,3,'#d87a50'],['Pâté de brochet',{7:1,0:2},3,11,3,'#9ab060'],['Banquet du dragon',{5:1,2:1},5,28,5,'#e0374a']];
 const trips=()=>{if(!S.tc||S.tc.d!==today())S.tc={d:today(),n:0};return 2-S.tc.n};
 function tripBtn(){
   const b=$('cq'),tent=sel=='tent';b.hidden=!(sel=='fire'||tent)||!lv(sel);if(b.hidden)return;const tr=S.trip,left=tr?tr.end-Date.now():0;
@@ -996,7 +997,7 @@ $('cq').onclick=()=>{
   kmode=sel;kitchen();$('ck').showModal();
 };
 function dishIcon(c,i){
-  const p=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},d=(f,x,y,a,b)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()},col=DISH[i][5];
+  const p=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},d=(f,x,y,a,b)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()},col=DISH[i][5];i%=4;
   if(i==0){p('#6b4128',2,9.5,16,1);[5,9,13].forEach(x=>{d(col,x,10,2,3);p('#6a3a1a',x-1,9,2,.8)})}
   else{d('#140a0c',10,13,9,4);d(i==3?'#e2b04a':'#8d8a96',10,12,9,3.5);d(col,10,11,7,i==2?4:2.5);
     if(i==1){d('#fff0c8',8,11,1.5,1);d('#6fae3a',12,11,1.2,.8)}if(i==2)[7,10,13].forEach(x=>p('#8a5a2a',x,8,1,5));if(i==3){d('#ffd761',10,8,4,2.5);p('#fff6c8',9,4,2,3)}
@@ -1006,7 +1007,7 @@ function kitchen(){
   S.dish=S.dish||{};S.fish=S.fish||{};const cookMode=kmode=='fire',pet=S.pet>=0&&PETS[S.pet];
   $('kt').textContent=cookMode?'La marmite':'Expédition';
   $('kp').textContent=cookMode?'Les plats cuisinés sont gardés pour les expéditions, depuis la tente.':S.trip?'Ton compagnon est déjà en route.':!pet?'Équipe d’abord un compagnon dans l’inventaire.':!trips()?pet[0]+' est fatigué : reviens demain.':Object.values(S.dish).some(v=>v>0)?'Quel repas pour '+pet[0]+' ?':'Aucun repas prêt : cuisine au feu de camp.';
-  $('kl').replaceChildren(...DISH.map(([name,need,min,n,h],i)=>{
+  $('kl').replaceChildren(...DISH.map((_,i)=>i).sort((a,b)=>DISH[a][2]-DISH[b][2]||DISH[a][3]-DISH[b][3]).map(i=>{const [name,need,min,n,h]=DISH[i];
     const row=document.createElement('div'),cv=document.createElement('canvas'),d=document.createElement('div'),m=document.createElement('small'),m2=document.createElement('small'),b=document.createElement('button');
     row.className='skin';cv.width=cv.height=80;const c=cv.getContext('2d');c.scale(4,4);dishIcon(c,i);
     const have=S.dish[i]||0,open=lv('fire')>=min;d.textContent=name+' ×'+have;
@@ -1090,16 +1091,17 @@ function mgDraw(){
   else{for(let x=2;x<160;x+=14){p('#75492a',x,54,3,16);p('#8a5a34',x,59,14,2)}
     const px=mg?mg.px:80;drawPet(c,own(),px-10,104,1.8);
     mg&&mg.items.forEach(o=>{if(o.good){p('#e8e2d4',o.x-4,o.y-1,8,2.5);[[-5,-2.5],[-5,1],[4,-2.5],[4,1]].forEach(([a,b])=>disc('#fff8e8',o.x+a+.5,o.y+b+.5,1.8))}else{disc('#2a2830',o.x,o.y+1,5,4);disc('#8d8a96',o.x-.5,o.y,4,3)}})}
-  if(mg){p('#0c0a0b',4,4,44,10);p('#0c0a0b',104,4,52,10);c.fillStyle='#ffd761';c.font="bold 8px 'Pixelify Sans',monospace";c.fillText('Score '+mg.score,7,12);p('#5e0f1d',106,7,48,4);p('#ff5263',106,7,48*mg.t/500,4);
+  p('#0c0a0b',50,4,50,10);c.fillStyle='#e4e0e2';c.font="bold 8px 'Pixelify Sans',monospace";c.fillText('Record '+Math.max((S.rec||{})[k]||0,mg?mg.score:0),53,12);
+  if(mg){p('#0c0a0b',4,4,44,10);p('#0c0a0b',104,4,52,10);c.fillStyle='#ffd761';c.font="bold 8px 'Pixelify Sans',monospace";c.fillText('Score '+mg.score,7,12);c.fillText('Palier '+(1+(mg.score/5|0)),106,23);p('#5e0f1d',106,7,48,4);p('#ff5263',106,7,48*mg.t/500,4);
     if(mg.fx&&mg.fx.n-->0){c.fillStyle=mg.fx.good?'#fff2a8':'#ff5263';c.fillText(mg.fx.good?'+1':'-1',mg.fx.x-4,mg.fx.y-8)}}
 }
 function mgInfo(msg){const n=mgLeft(sel);$('gh').textContent=GM[sel][0];$('gm').textContent=msg||(n?GM[sel][1]:'Reviens demain pour rejouer.');$('gb').textContent=mg?'En cours…':'Jouer ('+n+')';$('gb').disabled=!!mg||!n}
 function mgStep(){
-  if(!mg)return;const tow=mg.k=='tower';mg.t--;
-  if(mg.t%(tow?18:14)==0){const s=[[20,76],[58,92],[98,74],[138,90],[78,60],[34,56],[122,58]][Math.random()*7|0];if(tow){if(!mg.items.some(o=>o.x==s[0]))mg.items.push({x:s[0],y:s[1],age:0,life:34,good:Math.random()<.72})}else mg.items.push({x:12+Math.random()*136,y:-4,good:Math.random()<.68})}
-  mg.items=mg.items.filter(o=>{if(tow)return ++o.age<o.life;o.y+=1.7;if(o.y>92&&o.y<104&&Math.abs(o.x-mg.px)<13){mg.score=Math.max(0,mg.score+(o.good?1:-1));mg.fx={x:o.x,y:92,good:o.good,n:10};return false}return o.y<112});
+  if(!mg)return;const tow=mg.k=='tower',step=mg.score/5|0;mg.t--;
+  if(mg.t%(tow?Math.max(10,18-step*2):Math.max(8,14-step))==0){const s=[[20,76],[58,92],[98,74],[138,90],[78,60],[34,56],[122,58]][Math.random()*7|0];if(tow){if(!mg.items.some(o=>o.x==s[0]))mg.items.push({x:s[0],y:s[1],age:0,life:Math.max(18,34-step*4),good:Math.random()<.72})}else mg.items.push({x:12+Math.random()*136,y:-4,good:Math.random()<.68})}
+  mg.items=mg.items.filter(o=>{if(tow)return ++o.age<o.life;o.y+=1.7+step*.3;if(o.y>92&&o.y<104&&Math.abs(o.x-mg.px)<13){mg.score=Math.max(0,mg.score+(o.good?1:-1));mg.fx={x:o.x,y:92,good:o.good,n:10};return false}return o.y<112});
   if(mg.t<=0){clearInterval(mgT);const n=Math.min(8,mg.score/3|0),got={};for(let i=0;i<n;i++){const q=MK[Math.random()*4|0];got[q]=(got[q]||0)+1;S.mat[q]++}
-    const score=mg.score;mg=null;save();campInfo();mgInfo('Score '+score+' : '+(n?Object.entries(got).map(([q,v])=>'+'+v+' '+MN[q]).join(', '):'rien cette fois (3 points = 1 matériau).'))}
+    const score=mg.score,game=mg.k;S.rec=S.rec||{};const top=score>(S.rec[game]||0);if(top)S.rec[game]=score;mg=null;save();campInfo();mgInfo((top?'Nouveau record ! ':'')+'Score '+score+' : '+(n?Object.entries(got).map(([q,v])=>'+'+v+' '+MN[q]).join(', '):'rien cette fois (3 points = 1 matériau).'))}
   mgDraw();
 }
 $('gb').onclick=()=>{if(mg||!mgLeft(sel))return;S.mg[sel]=(S.mg[sel]||0)+1;save();mg={k:sel,t:500,score:0,px:80,items:[]};mgInfo();clearInterval(mgT);mgT=setInterval(mgStep,40)};
